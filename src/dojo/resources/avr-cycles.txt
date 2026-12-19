@@ -1,0 +1,84 @@
+# Fundamentals Dojo - learn bits, fixed-point numbers, struct layout and C traps, hands on.
+# Copyright 2026 Saliya Ruchiranga. Sponsored by digimetz (https://digimetz.com).
+# Licensed under the Apache License, Version 2.0; see the LICENSE and NOTICE files.
+
+# Clock cycles on an ATmega328P, measured on a simulated chip (simavr) with code from avr-gcc 7.3 -Os,
+# the compiler and setting that the Arduino IDE uses. Average of 100 random operand pairs; the function
+# call itself is not counted.
+#
+# operation  storage bits  signed?  round or cut  saturate or wrap = cycles for 0, 1, 2 ... fraction bits
+# Multiply: (wide)a * b, then >> fraction bits.  Divide: ((wide)a << fraction bits) / b.  "wide" is twice the storage.
+# float = add average min max, subtract average min max, multiply ..., divide ...
+add 8 signed cut wrap = 1
+add 8 signed cut saturate = 18
+add 8 unsigned cut wrap = 1
+add 8 unsigned cut saturate = 8
+add 16 signed cut wrap = 2
+add 16 signed cut saturate = 27
+add 16 unsigned cut wrap = 2
+add 16 unsigned cut saturate = 26
+add 32 signed cut wrap = 4
+add 32 signed cut saturate = 166
+add 32 unsigned cut wrap = 4
+add 32 unsigned cut saturate = 122
+sub 8 signed cut wrap = 1
+sub 8 signed cut saturate = 16
+sub 8 unsigned cut wrap = 1
+sub 8 unsigned cut saturate = 3
+sub 16 signed cut wrap = 2
+sub 16 signed cut saturate = 27
+sub 16 unsigned cut wrap = 2
+sub 16 unsigned cut saturate = 6
+sub 32 signed cut wrap = 4
+sub 32 signed cut saturate = 166
+sub 32 unsigned cut wrap = 4
+sub 32 unsigned cut saturate = 9
+mul 8 signed cut wrap = 4 6 8 19 24 29 34 8 5
+mul 8 signed cut saturate = 14 16 17 28 33 38 43 12 5
+mul 8 signed round wrap = 4 8 10 21 26 31 36 10 7
+mul 8 signed round saturate = 14 18 19 30 35 40 45 14 7
+mul 8 unsigned cut wrap = 4 6 8 19 24 29 34 9 5
+mul 8 unsigned cut saturate = 10 12 14 24 29 34 39 14 5
+mul 8 unsigned round wrap = 4 8 10 21 26 31 36 11 7
+mul 8 unsigned round saturate = 10 14 16 26 31 36 41 16 7
+mul 16 signed cut wrap = 46 51 61 68 75 82 89 96 50 110 117 124 131 138 145 152 45
+mul 16 signed cut saturate = 65 68 78 85 92 99 105 112 66 126 132 139 146 153 160 159 45
+mul 16 signed round wrap = 46 55 65 72 79 86 93 100 56 113 120 127 134 141 148 155 48
+mul 16 signed round saturate = 65 72 82 89 96 103 109 116 72 129 135 142 149 156 163 162 48
+mul 16 unsigned cut wrap = 29 34 44 51 58 65 72 79 32 93 100 107 114 121 128 135 28
+mul 16 unsigned cut saturate = 39 44 54 60 67 74 81 87 40 101 107 114 121 128 135 142 28
+mul 16 unsigned round wrap = 29 38 48 55 62 69 76 83 38 96 103 110 117 124 131 138 31
+mul 16 unsigned round saturate = 39 48 58 64 71 78 85 91 46 104 110 117 124 131 138 145 31
+mul 32 signed cut wrap = 205 239 250 262 275 288 300 311 237 253 263 275 288 300 313 324 255 265 278 290 300 314 327 339 266 277 290 303 314 327 338 353 279
+mul 32 signed cut saturate = 268 298 309 321 335 346 358 369 295 311 321 332 345 357 369 380 311 321 333 346 355 369 382 393 320 331 345 357 368 381 392 373 279
+mul 32 signed round wrap = 205 259 270 282 295 308 320 331 245 260 270 282 295 307 320 331 262 271 284 296 306 320 333 345 272 282 295 308 319 332 343 358 284
+mul 32 signed round saturate = 268 318 329 341 355 366 378 389 303 318 328 339 352 364 376 387 318 327 339 352 361 375 388 399 326 336 350 362 373 386 397 378 284
+mul 32 unsigned cut wrap = 189 222 234 246 258 270 282 294 223 235 247 259 271 283 295 307 236 248 260 272 284 296 308 320 249 261 273 285 297 309 321 333 262
+mul 32 unsigned cut saturate = 213 246 258 270 282 294 306 318 246 259 270 282 294 306 318 329 258 270 282 294 306 317 330 341 270 282 294 306 318 330 342 354 262
+mul 32 unsigned round wrap = 189 242 254 266 278 290 302 314 231 242 254 266 278 290 302 314 243 254 266 278 290 302 314 326 255 266 278 290 302 314 326 338 267
+mul 32 unsigned round saturate = 213 266 278 290 302 314 326 338 254 266 277 289 301 313 325 336 265 276 288 300 312 323 336 347 276 287 299 311 323 335 347 359 267
+div 8 signed cut wrap = 238 236 241 240 242 242 242 243 240
+div 8 signed cut saturate = 242 245 250 249 251 251 252 252 250
+div 8 signed round wrap = 262 261 265 264 266 266 266 267 263
+div 8 signed round saturate = 271 270 274 273 275 276 276 277 272
+div 8 unsigned cut wrap = 201 203 205 206 206 207 207 207 205
+div 8 unsigned cut saturate = 201 208 210 211 211 212 213 213 211
+div 8 unsigned round wrap = 205 207 211 211 212 212 213 214 210
+div 8 unsigned round saturate = 210 212 216 216 217 217 218 219 216
+div 16 signed cut wrap = 630 634 647 653 665 671 681 689 640 707 716 720 733 739 748 755 655
+div 16 signed cut saturate = 637 650 663 669 681 687 697 705 656 723 732 736 750 756 766 773 673
+div 16 signed round wrap = 699 701 713 719 732 738 748 755 706 773 782 787 800 805 815 822 722
+div 16 signed round saturate = 715 717 729 736 748 754 764 771 722 789 799 803 816 822 832 839 739
+div 16 unsigned cut wrap = 583 590 600 609 617 625 634 642 597 660 669 675 685 694 702 710 606
+div 16 unsigned cut saturate = 583 597 607 616 624 632 641 649 604 667 676 682 692 702 710 718 615
+div 16 unsigned round wrap = 609 597 607 616 624 632 641 649 603 667 676 682 692 700 709 717 613
+div 16 unsigned round saturate = 616 604 614 623 631 639 648 656 610 674 683 689 699 708 717 725 622
+div 32 signed cut wrap = 621 639 667 694 731 752 829 859 814 846 882 906 972 1069 1075 1095 1040 1082 1117 1228 1236 1261 1301 1331 1314 1360 1406 1438 1523 1512 1560 1595 1539
+div 32 signed cut saturate = 637 685 713 740 777 798 875 905 860 892 928 952 1018 1115 1121 1141 1086 1128 1163 1274 1283 1308 1347 1378 1360 1407 1454 1486 1571 1560 1609 1643 1588
+div 32 signed round wrap = 1553 1621 1644 1680 1714 1742 1813 1835 1787 1830 1855 1880 1950 2041 2053 2070 2022 2056 2094 2202 2207 2236 2277 2308 2286 2329 2380 2412 2495 2487 2534 2572 2512
+div 32 signed round saturate = 1592 1660 1683 1719 1753 1781 1852 1874 1826 1869 1894 1919 1989 2080 2092 2109 2061 2095 2133 2242 2247 2276 2316 2347 2326 2369 2421 2453 2536 2528 2576 2613 2554
+div 32 unsigned cut wrap = 460 532 564 594 617 647 720 750 716 749 798 811 867 960 962 971 939 970 1000 1113 1139 1136 1173 1210 1192 1264 1292 1311 1414 1390 1445 1489 1421
+div 32 unsigned cut saturate = 460 549 581 611 634 664 737 767 733 766 815 828 884 977 979 988 956 987 1017 1130 1156 1153 1190 1227 1209 1282 1310 1329 1432 1408 1464 1507 1440
+div 32 unsigned round wrap = 580 595 625 648 683 710 778 805 769 807 851 865 914 1009 1011 1018 988 1018 1048 1161 1188 1185 1221 1259 1240 1312 1339 1357 1462 1438 1493 1537 1469
+div 32 unsigned round saturate = 597 612 642 665 700 727 795 822 786 824 868 882 931 1026 1028 1035 1005 1035 1065 1178 1205 1203 1238 1276 1257 1330 1357 1375 1480 1456 1511 1555 1488
+float = 111 88 154 111 89 155 134 124 142 472 457 496

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="FundamentalsDojo" default="default" basedir=".">
+    <description>Builds, tests, and runs the project FundamentalsDojo.</description>
+    <import file="nbproject/build-impl.xml"/>
+    <!-- the licence files go inside the jar -->
+    <target name="-post-compile">
+        <copy todir="${build.classes.dir}/META-INF" file="LICENSE"/>
+        <copy todir="${build.classes.dir}/META-INF" file="NOTICE"/>
+    </target>
+</project>

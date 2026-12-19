@@ -1,0 +1,16 @@
+# Fundamentals Dojo - learn bits, fixed-point numbers, struct layout and C traps, hands on.
+# Copyright 2026 Saliya Ruchiranga. Sponsored by digimetz (https://digimetz.com).
+# Licensed under the Apache License, Version 2.0; see the LICENSE and NOTICE files.
+
+# Lesson files in reading order (without .md)
+bits-and-hex
+set-clear-toggle
+read-bits
+write-field
+bit-tricks
+c-int
+fixed-point
+float-drift
+byte-order
+structs
+c-traps

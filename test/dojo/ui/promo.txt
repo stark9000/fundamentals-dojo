@@ -1,0 +1,50 @@
+# Fundamentals Dojo - learn bits, fixed-point numbers, struct layout and C traps, hands on.
+# Copyright 2026 Saliya Ruchiranga. Sponsored by digimetz (https://digimetz.com).
+# Licensed under the Apache License, Version 2.0; see the LICENSE and NOTICE files.
+
+# Fundamentals Dojo promo video: the words on screen.
+# Edit the text after "=" here, or in a copy placed in the folder the app runs from. Keep the names before it.
+# An empty line on the end card is left out. A line starting with * there is bold and blue.
+
+hook1      = What does PORTB |= (1 << 3); really do?
+hook2      = Let's look inside.
+
+code       = Type real C
+code2      = The same code you write for an Arduino
+steps      = See every step, bit by bit
+steps2     = Shifts, masks, AND, OR: nothing is hidden
+test       = Tested with every possible value
+test2      = All 256 of them, not just the one on screen
+
+mistake    = Forgot the | in front of = ?
+mistake2   = See exactly which pins you just switched off
+fix        = Now you know why |= matters
+fix2       = Mistakes are the best teachers
+
+levels     = 16 levels
+levels2    = From one LED to real timer registers
+
+lessons    = 11 short lessons
+lessons2   = One idea at a time, then practise it
+
+floats     = 16,777,216 + 1 = 16,777,216 ?
+floats2    = See why floats lose numbers, and what to use instead
+
+bytes      = Which byte comes first?
+bytes2     = Little-endian and big-endian, side by side
+
+structs    = Where did the memory go?
+structs2   = Find the hidden padding in your structs
+
+quiz       = Test yourself
+quiz2      = New questions every time
+
+traps      = 300 * 300 is 90000, right?
+traps2     = 15 C traps that catch everyone once
+
+end1       = Fundamentals Dojo
+end2       = Bits, bytes and numbers, made clear
+end3       = *stark9000.blogspot.com
+end4       =
+end5       = *Sponsored by digimetz
+end6       = digimetz.com
